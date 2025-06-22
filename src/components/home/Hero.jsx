@@ -24,7 +24,7 @@ const Hero = () => {
   }, []);
 
   return (
-    <section className="lg:min-h-screen h-[350px] md:h-[500px] bg-black text-white flex  md:flex-row items-center justify-between px-4 md:px-12 lg:px-20 relative overflow-hidden">
+    <section className="lg:min-h-screen h-[350px] md:h-[500px] bg-black text-white flex  md:flex-row items-center justify-between px-4 md:px-12 lg:px-20 relative overflow-hidden mt-16">
       {/* Left Text Content */}
       <motion.div
         initial={{ opacity: 0, x: -80 }}
@@ -34,24 +34,26 @@ const Hero = () => {
       >
         <div className=" mx-auto space-y-5 md:space-y-6 lg:space-y-10">
           {/* Continuous pulsing heading */}
-          <motion.h1
-            className="lg:text-8xl md:text-5xl text-3xl font-extrabold leading-tight"
-            animate={{ opacity: [1, 0.7, 1] }}
-            transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
-          >
-            ANIME <br /> APPAREL
-          </motion.h1>
+          {/* CENTER TEXT */}
+          <div className="flex-1  lg:space-y-4 space-y-2  lg:mt-0">
+            <motion.h1
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 1 }}
+              className="text-2xl lg:text-8xl font-extrabold lg:mb-10"
+            >
+              <span role="img" aria-label="fire"></span> BIG ANIME BASH
+            </motion.h1>
+            <p className="text-xl lg:text-6xl font-bold">40% - 80% OFF</p>
+            <p className="text-sm lg:text-4xl text-gray-400 lg:mb-10">LIMITED TIME DEALS</p>
+            <motion.button
+              whileHover={{ scale: 1.1 }}
+              className="bg-gradient-to-r from-purple-600 to-red-600 lg:px-8 lg:py-5 px-4 py-1 rounded-lg font-semibold text-white shadow-lg text-[12px] lg:text-xl"
+            >
+              Shop Now
+            </motion.button>
+          </div>
 
-          <p className="lg:text-4xl md:text-xl text-sm text-gray-300">
-            Featuring Gojo T-Shirts
-          </p>
-
-          <motion.button
-            whileHover={{ scale: 1.1 }}
-            className="lg:px-6 lg:py-3 px-4 py-2 bg-white text-black font-semibold rounded-md shadow-lg text-sm md:text-base lg:text-2xl"
-          >
-            Shop Now
-          </motion.button>
         </div>
       </motion.div>
 
